@@ -1,7 +1,7 @@
 # Password Saver — Offline Chrome Extension
 
-Apne passwords, company name, email/mobile aur notes ko Chrome ke **right side panel** me save karo.
-Sab kuch **100% offline** hai — koi server, koi account, koi network request nahi.
+Save your passwords, company names, emails/mobiles and notes in Chrome's **right side panel**.
+Everything is **100% offline** — no server, no account, no network requests.
 
 | Light | Dark |
 | --- | --- |
@@ -11,71 +11,71 @@ Sab kuch **100% offline** hai — koi server, koi account, koi network request n
 
 ## Features
 
-- **Company / App name, Email / Mobile, Password, Note** — charon fields save hote hain.
-- **Right side panel** me khulta hai (browser page ke bagal me), toolbar icon ya `Alt + Shift + P` se.
-- **Search** — company, email ya note me se kuch bhi type karo.
-- **Clean home list** — home page par sirf company name dikhta hai; email, password, note sab click ke baad.
-- **Card par click → detail view** — Email/Mobile block, password **show/hide** + **copy**, note, aur niche **Edit** button.
-- **Add / Edit form** — company, email/mobile, password, note.
-- **PIN lock (optional)** — PIN set karne par data **AES-256-GCM** se encrypt hota hai. PIN `PBKDF2` (150,000 iterations, SHA-256) se derive hota hai.
-- **Auto-lock** — 1 / 5 / 15 / 30 minute inactivity ke baad vault lock.
-- **Backup: JSON + PDF** — JSON se import/export, aur **Export PDF** se saaf formatted A4 PDF (Hindi/Unicode notes bhi render hote hain).
-- **Claymorphism UI + theme toggle** — soft 3D "clay" cards, buttons aur inputs. Header ke sun/moon button se light ↔ dark, ya Settings → Appearance me System / Light / Dark. Choice save rehti hai.
-- **Zero permissions beyond storage** — `storage` aur `sidePanel` bas. Kisi website ka data read nahi karta.
+- **Company / App name, Email / Mobile, Password, Note** — all four fields are saved.
+- **Right side panel** — opens next to the page you are browsing, from the toolbar icon or `Alt + Shift + P`.
+- **Search** — type anything from the company, email or note.
+- **Clean home list** — only the company name is shown; email, password and note stay hidden until you click.
+- **Click a card → detail view** — Email/Mobile block, password **show/hide** + **copy**, note, and an **Edit** button at the bottom.
+- **Add / Edit form** — company, email/mobile, password and note.
+- **PIN lock (optional)** — setting a PIN encrypts the data with **AES-256-GCM**. The key is derived with `PBKDF2` (150,000 iterations, SHA-256).
+- **Auto-lock** — lock the vault after 1 / 5 / 15 / 30 minutes of inactivity.
+- **Backup: JSON + PDF** — import/export JSON, or use **Export PDF** for a clean A4 PDF (Unicode notes included).
+- **8 interface styles** — Classic (clay), Mono, Material 3, Liquid Glass, Gradient, Minimal, Enterprise Dashboard and Memphis. Every style has a **light and a dark** version.
+- **Custom icon set** — neon app logo, plus hand-picked lock, settings and theme icons.
+- **Zero permissions beyond storage** — only `storage` and `sidePanel`. No website data is ever read.
 
 ---
 
-## Install kaise kare (2 minute)
+## How to install (2 minutes)
 
-1. Chrome kholo aur address bar me `chrome://extensions` likho.
-2. Top-right me **Developer mode** ON karo.
-3. **Load unpacked** button dabao.
-4. Is folder ko select karo: `password saver`
-   (jisme `manifest.json` hai).
-5. Toolbar me purple lock icon aa jayega. Us par click karo — **right side panel** khul jayega.
-   - Icon pin karna ho to puzzle-piece (Extensions) icon → Password Saver → **Pin**.
-6. Shortcut bhi kaam karta hai: **`Alt + Shift + P`**.
+1. Open Chrome and type `chrome://extensions` in the address bar.
+2. Turn **Developer mode** ON in the top-right corner.
+3. Click **Load unpacked**.
+4. Select this folder: `password-saver` (the one that contains `manifest.json`).
+5. The neon Password Saver icon appears in the toolbar. Click it — the **right side panel** opens.
+   - To pin the icon: puzzle-piece (Extensions) icon → Password Saver → **Pin**.
+6. The shortcut also works: **`Alt + Shift + P`**.
 
-> **Zaroori:** ye unpacked extension hai, Chrome Web Store par publish nahi hai. Folder ko delete/move mat karo, warna extension load nahi hoga.
-
----
-
-## 70% / 30% split kaise kare
-
-Chrome side panel ki width **extension change nahi kar sakta** (ye Chrome ka design hai — user hi width set karta hai).
-
-1. Facebook (ya koi bhi site) normal tab me kholo.
-2. Extension icon se side panel kholo (right side me khulega).
-3. Side panel ke **left border ko drag** karke ~30% width par le aao — left me ~70% page, right me ~30% extension.
-4. Chrome ye width yaad rakhta hai, agli baar wahi khulega.
-
-Ye bilkul wesa hi dikhega jesa aap chahte ho: left me Facebook login, right me Password Saver.
+> **Important:** this is an unpacked extension and is not published on the Chrome Web Store. Do not delete or move the folder, or Chrome will not be able to load it.
 
 ---
 
-## Use kaise kare
+## How to get a 70% / 30% split
 
-**Naya password save karna:**
+The Chrome side panel width **cannot be changed by the extension** (that is Chrome's design — the user sets the width).
 
-1. **+ Add** dabao.
-2. Company name (compulsory), email/mobile, password, note bharo.
-3. **Save**.
+1. Open Facebook (or any site) in a normal tab.
+2. Open the side panel from the extension icon (it opens on the right).
+3. **Drag the left border** of the side panel to about 30% width — roughly 70% page on the left and 30% extension on the right.
+4. Chrome remembers this width and opens it the same way next time.
 
-**Home page:** har saved entry ka sirf **company name** dikhta hai (email, password, note sab hidden). Detail dekhne ke liye card par click karo.
+The result is exactly what you want: Facebook on the left, Password Saver on the right.
 
-**Detail / show / copy / edit:** card par click karo — detail view khulega:
-- **Email / Mobile** block (copy icon ke saath)
-- **Password** block — **eye** se show/hide, **copy** icon
+---
+
+## How to use
+
+**Saving a new password:**
+
+1. Click **+ Add**.
+2. Fill in the company name (required), email/mobile, password and note.
+3. Click **Save**.
+
+**Home page:** each saved entry shows only the **company name** (email, password and note stay hidden). Click a card to see the details.
+
+**Detail / show / copy / edit:** click a card to open the detail view:
+- **Email / Mobile** block (with a copy icon)
+- **Password** block — **eye** to show/hide, **copy** icon
 - **Note** block
-- Niche **Edit** button — usse editing form khulta hai (delete bhi wahin se).
+- **Edit** button at the bottom — opens the editing form (delete is available there too).
 
 ![Detail view](screenshots/preview-detail.png)
 
-**Delete:** card kholo → **Delete** → confirm.
+**Delete:** open a card → **Delete** → confirm.
 
-**Backup:** Settings (gear icon) → **Export JSON** (backup/import ke liye), **Export PDF** (padhne/print ke liye A4 PDF), ya **Import JSON** → file select → confirm (current list replace ho jayegi). JSON aur PDF dono me passwords plain text hote hain — safe jagah rakho.
+**Backup:** Settings (gear icon) → **Export JSON** (for backup/import), **Export PDF** (A4 PDF for reading/printing), or **Import JSON** → select a file → confirm (the current list is replaced). Both JSON and PDF contain passwords in plain text — keep them somewhere safe.
 
-**Theme:** header ke **moon/sun button** se light ↔ dark switch karo. Locked screen par bhi top-right me theme button hai. Settings → **Appearance** me **System / Light / Dark** choose kar sakte ho — choice save rehti hai.
+**Theme:** use the **moon / light-bulb button** in the home header to switch light ↔ dark. Choose an interface style in Settings → **Appearance**: Classic, Mono, Material 3, Liquid Glass, Gradient, Minimal, Enterprise Dashboard or Memphis. Both choices are saved.
 
 ---
 
@@ -83,38 +83,43 @@ Ye bilkul wesa hi dikhega jesa aap chahte ho: left me Facebook login, right me P
 
 Settings → **Security** → **Set PIN**:
 
-- Kam se kam 4 characters.
-- PIN set karte hi data encrypted ho jata hai (storage me sirf ciphertext rehta hai).
-- Panel band karke dobara kholne par, ya auto-lock ke baad, PIN maangega.
-- **PIN bhool gaye to data recover nahi hoga.** Koi reset option nahi hai — isliye PIN kahin safe note kar lo aur backup rakho. (Extension remove/reinstall karne par hi naya vault banega, purana data delete ho jayega.)
+- At least 4 characters.
+- As soon as a PIN is set, the data is encrypted (only ciphertext is stored).
+- After closing and reopening the panel, or after an auto-lock, the PIN is required.
+- **If you forget the PIN, the data cannot be recovered.** There is no reset option — write the PIN down somewhere safe and keep a backup. (Removing/reinstalling the extension is the only way to create a new vault, and the old data is deleted.)
 
-**Turn off** karne par data wapas plain text storage me chala jayega (phir bhi sirf aapke Chrome profile me).
+**Turning it off** moves the data back to plain-text storage (still only inside your Chrome profile).
 
 ---
 
-## Data kahan store hota hai?
+## Where is the data stored?
 
-- `chrome.storage.local` me — yaani aapke Chrome profile ke andar, isi computer par.
-- Chrome sync **nahi** hota, kisi server par **nahi** jata.
-- Extension uninstall karne par Chrome ye data delete kar deta hai — isliye **Export JSON backup** use karte raho.
-- PIN on hone par data encrypted hota hai; PIN off hone par plain text hota hai. Agar aapko strong security chahiye to PIN on rakho aur computer ka login password bhi rakho.
+- In `chrome.storage.local` — inside your Chrome profile, on this computer only.
+- It is **not** synced by Chrome and **never** sent to a server.
+- Uninstalling the extension makes Chrome delete this data — so keep using **Export JSON** backups.
+- With PIN on, the data is encrypted; with PIN off, it is plain text. For stronger security, keep PIN on and also keep your computer login password enabled.
 
-**Privacy:** extension koi network request nahi karti, koi analytics nahi, koi remote code nahi. Saare icons/CSS/JS local files hain.
+**Privacy:** the extension makes no network requests, has no analytics and no remote code. All icons/CSS/JS are local files.
 
 ---
 
 ## Files
 
 ```
-password saver/
+password-saver/
 ├─ manifest.json        # Manifest V3 + side panel config
-├─ background.js        # toolbar click / shortcut se panel kholna
-├─ sidepanel.html       # UI
-├─ sidepanel.css        # claymorphism light + dark theme
-├─ theme-init.js        # theme pre-paint (no flash)
+├─ background.js        # opens the panel from the toolbar button / shortcut
+├─ sidepanel.html       # UI markup (icon sprite, sheets, dialogs)
+├─ sidepanel.css        # 8 interface styles, each with light + dark
+├─ theme-init.js        # applies theme + UI before paint (no flash)
 ├─ pdf-export.js        # offline PDF generator (canvas → PDF)
 ├─ sidepanel.js         # storage, crypto, UI logic
-├─ icons/               # 16/32/48/128 px icons
+├─ icons/               # 16/32/48/128 px extension icons
+├─ padlock.png          # lock button icon
+├─ gear.png             # settings button icon
+├─ night.png            # moon icon (light mode)
+├─ light-bulb.png       # light-bulb icon (dark mode)
+├─ Neon Password Saver Icon.png   # source artwork for the logo
 ├─ screenshots/         # previews
 └─ README.md
 ```
@@ -125,18 +130,18 @@ password saver/
 
 | Problem | Solution |
 | --- | --- |
-| Toolbar me icon nahi dikh raha | Extensions (puzzle) icon → Password Saver → Pin |
-| Click karne par panel nahi khulta | `chrome://extensions` me extension enabled hai? Chrome 116+ chahiye. Ek baar extension reload karo. |
-| Shortcut kaam nahi kar raha | `chrome://extensions/shortcuts` me `Alt+Shift+P` check/change karo |
-| "Manifest file is missing or unreadable" | Galat folder select hua hai — wahi folder chuno jisme `manifest.json` hai |
-| PIN bhool gaya | Data recover nahi ho sakta (reset option nahi hai). Extension remove karke reinstall karo — naya empty vault banega. |
-| Data gayab lag raha hai | Alag Chrome profile/window me ho sakta hai; data profile-specific hai. Backup import karo. |
-| Extension delete kar diya | Data bhi delete ho gaya. Backup file se import karo. |
+| The toolbar icon is missing | Extensions (puzzle) icon → Password Saver → Pin |
+| Clicking the icon does not open the panel | Is the extension enabled in `chrome://extensions`? Chrome 116+ is required. Try reloading the extension. |
+| The shortcut does not work | Check/change `Alt+Shift+P` in `chrome://extensions/shortcuts` |
+| "Manifest file is missing or unreadable" | The wrong folder was selected — choose the folder that contains `manifest.json` |
+| Forgot the PIN | The data cannot be recovered (there is no reset option). Remove and reinstall the extension — a new empty vault is created. |
+| Data seems to be missing | You may be in a different Chrome profile/window; data is profile-specific. Import your backup. |
+| The extension was deleted | The data was deleted too. Import your backup file. |
 
 ---
 
 ## Note
 
-Ye ek personal, offline password notebook hai — autofill ya browser login integration nahi karta (jaan-boojh kar, taaki koi extra permission na maange). Bank ya bahut important accounts ke liye ek dedicated password manager (Bitwarden, 1Password, etc.) zyada behtar hai; lekin daily use ke liye ye lightweight aur private hai.
+This is a personal, offline password notebook — it does not do autofill or browser login integration (intentionally, so it never asks for extra permissions). For bank or very important accounts, a dedicated password manager (Bitwarden, 1Password, etc.) is a better choice; for daily use this one is lightweight and private.
 
 **Version:** 1.0.0 · **Requires:** Chrome 116+ (side panel API)

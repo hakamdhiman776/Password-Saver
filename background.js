@@ -1,5 +1,5 @@
 /* Password Saver — background service worker.
-   Sirf itna kaam: toolbar icon click par side panel kholna. */
+   Single job: open the side panel when the toolbar icon is clicked. */
 
 'use strict';
 

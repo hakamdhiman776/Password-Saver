@@ -1,7 +1,7 @@
 /* ============================================================
    Password Saver — offline PDF export.
-   Har A4 page canvas par render hota hai (Unicode/Hindi friendly),
-   phir JPEG pages ek chhoti PDF file me wrap hote hain.
+   Each A4 page is rendered to a canvas (Unicode/Hindi friendly),
+   then the JPEG pages are wrapped into a compact PDF file.
    No libraries. No network.
    ============================================================ */
 
