@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Password Saver</title>
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+
+<!-- ============ inline icon sprite (no network, no fonts) ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-lock" viewBox="0 0 24 24">
+    <rect x="4" y="10.5" width="16" height="10" rx="2.5"/>
+    <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>
+    <circle cx="12" cy="15.5" r="1.3"/>
+  </symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4.2"/>
+    <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/>
+  </symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24">
+    <path d="M20 14.6A8.4 8.4 0 0 1 9.4 4 8.5 8.5 0 1 0 20 14.6Z"/>
+  </symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24">
+    <path d="M4 7h9M19 7h1M4 12h3M13 12h7M4 17h9M19 17h1"/>
+    <circle cx="16" cy="7" r="2"/>
+    <circle cx="10" cy="12" r="2"/>
+    <circle cx="16" cy="17" r="2"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="7"/>
+    <path d="m16.5 16.5 4.5 4.5"/>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24">
+    <path d="M12 5v14M5 12h14"/>
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24">
+    <rect x="9" y="9" width="11" height="11" rx="2"/>
+    <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/>
+  </symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24">
+    <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24">
+    <path d="M4 4l16 16"/>
+    <path d="M9.9 5.9A10.5 10.5 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.3 4M6.4 7.9A17 17 0 0 0 2.5 12S6 18.5 12 18.5c1.2 0 2.3-.2 3.3-.6"/>
+    <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+  </symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24">
+    <path d="M4 7h16M10 4h4M6 7l1 13h10l1-13M10 11v6M14 11v6"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6 6 18"/>
+  </symbol>
+  <symbol id="i-download" viewBox="0 0 24 24">
+    <path d="M12 3v12M8 11l4 4 4-4M4 21h16"/>
+  </symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24">
+    <path d="M12 21V9M8 13l4-4 4 4M4 3h16"/>
+  </symbol>
+  <symbol id="i-file" viewBox="0 0 24 24">
+    <path d="M6 3h7l5 5v13H6V3Z"/>
+    <path d="M13 3v5h5M9.5 13h5M9.5 17h5"/>
+  </symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24">
+    <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/>
+    <path d="m13.5 6.5 4 4"/>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24">
+    <path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6l7-3Z"/>
+    <path d="m9 12 2 2 4-4"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="m5 12.5 4.5 4.5L19 7"/>
+  </symbol>
+</svg>
+
+<!-- ============ lock screen ============ -->
+<section id="lockScreen" class="lock-screen hidden">
+  <div class="lock-card">
+    <div class="lock-badge"><img class="brand-mark" src="icons/icon128.png" alt=""></div>
+    <h2>Password Saver Locked</h2>
+    <p class="muted">Enter your PIN to unlock</p>
+    <form id="unlockForm" autocomplete="off">
+      <input id="pinInput" class="pin-input" type="password" inputmode="numeric"
+             autocomplete="off" placeholder="PIN" aria-label="PIN">
+      <p id="pinError" class="error" role="alert"></p>
+      <button id="btnUnlock" class="btn primary block" type="submit">Unlock</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ main app ============ -->
+<div id="app" class="app hidden">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"><img class="brand-mark" src="icons/icon128.png" alt=""></div>
+      <div class="brand-text">
+        <h1>Password Saver</h1>
+        <p id="countLabel" class="tiny muted">0 saved</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btnTheme" class="icon-btn" type="button"
+              title="Switch to dark mode" aria-label="Switch to dark mode">
+        <img id="themeIconMoon" class="action-icon" src="night.png" alt="">
+        <img id="themeIconLight" class="action-icon hidden" src="light-bulb.png" alt="">
+      </button>
+      <button id="btnLock" class="icon-btn hidden" type="button" title="Lock now" aria-label="Lock now">
+        <img class="action-icon" src="padlock.png" alt="">
+      </button>
+      <button id="btnSettings" class="icon-btn" type="button" title="Settings" aria-label="Settings">
+        <img class="action-icon" src="gear.png" alt="">
+      </button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg class="icon search-icon"><use href="#i-search"/></svg>
+      <input id="search" type="search" placeholder="Search company, email, note" aria-label="Search">
+    </div>
+    <button id="btnAdd" class="btn primary add-btn" type="button" title="Add new password">
+      <svg class="icon"><use href="#i-plus"/></svg>
+      <span>Add</span>
+    </button>
+  </div>
+
+  <main id="list" class="list"></main>
+</div>
+
+<!-- ============ add / edit sheet ============ -->
+<div id="editorSheet" class="sheet" aria-hidden="true">
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <header class="sheet-head">
+      <h2 id="editorTitle">New entry</h2>
+      <button class="icon-btn" type="button" data-close="editorSheet" aria-label="Close">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </header>
+
+    <div class="sheet-body">
+      <label class="field">
+        <span>Company / App name <b class="req">*</b></span>
+        <input id="fCompany" type="text" maxlength="120" placeholder="Facebook, Gmail, Bank…"
+               autocomplete="off" spellcheck="false">
+      </label>
+
+      <label class="field">
+        <span>Email / Mobile</span>
+        <div class="input-row">
+          <input id="fUser" type="text" maxlength="200" placeholder="you@example.com or 98765 43210"
+                 autocomplete="off" spellcheck="false">
+          <button class="icon-btn in-row" type="button" data-copy="fUser" title="Copy email/mobile">
+            <svg class="icon"><use href="#i-copy"/></svg>
+          </button>
+        </div>
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <div class="input-row">
+          <input id="fPass" type="password" maxlength="300" placeholder="Your password"
+                 autocomplete="new-password" spellcheck="false">
+          <button id="btnReveal" class="icon-btn in-row" type="button" title="Show / hide password">
+            <svg class="icon"><use id="revealUse" href="#i-eye"/></svg>
+          </button>
+          <button class="icon-btn in-row" type="button" data-copy="fPass" title="Copy password">
+            <svg class="icon"><use href="#i-copy"/></svg>
+          </button>
+        </div>
+      </label>
+
+      <label class="field">
+        <span>Note</span>
+        <textarea id="fNote" rows="4" maxlength="4000"
+                  placeholder="Recovery codes, security answers, extra info…" spellcheck="false"></textarea>
+      </label>
+
+      <p class="tiny muted">Company name is required. Other fields are optional.</p>
+    </div>
+
+    <footer class="sheet-foot">
+      <button id="btnDelete" class="btn danger hidden" type="button">
+        <svg class="icon"><use href="#i-trash"/></svg>
+        <span class="btn-label">Delete</span>
+      </button>
+      <span class="spacer"></span>
+      <button class="btn" type="button" data-close="editorSheet">Cancel</button>
+      <button id="btnSave" class="btn primary" type="button">Save</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ detail sheet (tap a card) ============ -->
+<div id="detailSheet" class="sheet" aria-hidden="true">
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <header class="sheet-head">
+      <h2 id="detailTitle">Saved password</h2>
+      <button class="icon-btn" type="button" data-close="detailSheet" aria-label="Close">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </header>
+
+    <div class="sheet-body">
+      <div class="detail-hero">
+        <div class="avatar avatar-lg" id="detailAvatar">?</div>
+        <div class="detail-hero-text">
+          <div class="detail-company" id="detailCompany">—</div>
+        </div>
+      </div>
+
+      <div class="detail-block" id="detailUserBlock">
+        <div class="detail-label">Email / Mobile</div>
+        <div class="detail-row">
+          <span class="detail-value" id="detailUser">—</span>
+          <button class="icon-btn in-row" id="btnDetailCopyUser" type="button"
+                  title="Copy email / mobile" aria-label="Copy email or mobile">
+            <svg class="icon"><use href="#i-copy"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">Password</div>
+        <div class="detail-row">
+          <span class="detail-pass" id="detailPass">••••••••••</span>
+          <button class="icon-btn in-row" id="btnDetailShowPass" type="button"
+                  title="Show / hide password" aria-label="Show or hide password">
+            <svg class="icon"><use id="detailEyeUse" href="#i-eye"/></svg>
+          </button>
+          <button class="icon-btn in-row" id="btnDetailCopyPass" type="button"
+                  title="Copy password" aria-label="Copy password">
+            <svg class="icon"><use href="#i-copy"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-block" id="detailNoteBlock">
+        <div class="detail-label">Note</div>
+        <p class="detail-note-text" id="detailNote"></p>
+      </div>
+    </div>
+
+    <footer class="sheet-foot">
+      <button id="btnDetailDelete" class="btn danger" type="button">
+        <svg class="icon"><use href="#i-trash"/></svg>
+        <span class="btn-label">Delete</span>
+      </button>
+      <span class="spacer"></span>
+      <button id="btnDetailEdit" class="btn primary" type="button">
+        <svg class="icon"><use href="#i-pencil"/></svg>
+        Edit
+      </button>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ settings sheet ============ -->
+<div id="settingsSheet" class="sheet" aria-hidden="true">
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <header class="sheet-head">
+      <h2 id="settingsTitle">Settings</h2>
+      <button class="icon-btn" type="button" data-close="settingsSheet" aria-label="Close">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </header>
+
+    <div class="sheet-body">
+      <section class="setting-group">
+        <h3><svg class="icon"><use href="#i-sun"/></svg> Appearance</h3>
+        <div class="setting-text">
+          <strong>Interface style</strong>
+          <p class="tiny muted">Every style has a light and a dark version</p>
+        </div>
+
+        <div id="uiGrid" class="theme-grid" role="radiogroup" aria-label="Interface style">
+          <button class="theme-option" type="button" role="radio" aria-checked="false"
+                  data-ui-choice="classic" aria-label="Classic interface">
+            <span class="theme-preview preview-classic" aria-hidden="true">
+              <span class="tp-bar"></span>
+              <span class="tp-line"></span>
+              <span class="tp-line short"></span>
+            </span>
+            <span class="theme-name">Classic</span>
+            <span class="theme-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          </button>
+
+          <button class="theme-option" type="button" role="radio" aria-checked="false"
+                  data-ui-choice="mono" aria-label="Monochromatic interface">
+            <span class="theme-preview preview-mono" aria-hidden="true">
+              <span class="tp-bar"></span>
+              <span class="tp-line"></span>
+              <span class="tp-line short"></span>
+            </span>
+            <span class="theme-name">Mono</span>
+            <span class="theme-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          </button>
+
+          <button class="theme-option" type="button" role="radio" aria-checked="false"
+                  data-ui-choice="md3" aria-label="Material Design 3 interface">
+            <span class="theme-preview preview-md3" aria-hidden="true">
+              <span class="tp-bar"></span>
+              <span class="tp-line"></span>
+              <span class="tp-line short"></span>
+            </span>
+            <span class="theme-name">Material 3</span>
+            <span class="theme-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          </button>
+
+          <button class="theme-option" type="button" role="radio" aria-checked="false"
+                  data-ui-choice="glass" aria-label="Liquid Glass interface">
+            <span class="theme-preview preview-glass" aria-hidden="true">
+              <span class="tp-bar"></span>
+              <span class="tp-line"></span>
+              <span class="tp-line short"></span>
+            </span>
+            <span class="theme-name">Liquid Glass</span>
+            <span class="theme-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          </button>
+
+          <button class="theme-option" type="button" role="radio" aria-checked="false"
+                  data-ui-choice="gradient" aria-label="Gradient interface">
+            <span class="theme-preview preview-gradient" aria-hidden="true">
+              <span class="tp-bar"></span>
+              <span class="tp-line"></span>
+              <span class="tp-line short"></span>
+            </span>
+            <span class="theme-name">Gradient</span>
+            <span class="theme-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          </button>
+
+          <button class="theme-option" type="button" role="radio" aria-checked="false"
+                  data-ui-choice="minimal" aria-label="Minimalism interface">
+            <span class="theme-preview preview-minimal" aria-hidden="true">
+              <span class="tp-bar"></span>
+              <span class="tp-line"></span>
+              <span class="tp-line short"></span>
+            </span>
+            <span class="theme-name">Minimal</span>
+            <span class="theme-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          </button>
+
+          <button class="theme-option" type="button" role="radio" aria-checked="false"
+                  data-ui-choice="enterprise" aria-label="Enterprise Dashboard interface">
+            <span class="theme-preview preview-enterprise" aria-hidden="true">
+              <span class="tp-bar"></span>
+              <span class="tp-line"></span>
+              <span class="tp-line short"></span>
+            </span>
+            <span class="theme-name">Enterprise</span>
+            <span class="theme-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          </button>
+
+          <button class="theme-option" type="button" role="radio" aria-checked="false"
+                  data-ui-choice="memphis" aria-label="Memphis Design interface">
+            <span class="theme-preview preview-memphis" aria-hidden="true">
+              <span class="tp-bar"></span>
+              <span class="tp-line"></span>
+              <span class="tp-line short"></span>
+            </span>
+            <span class="theme-name">Memphis</span>
+            <span class="theme-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          </button>
+        </div>
+        <p class="tiny muted">Switch light / dark any time with the sun-moon button on the home screen.</p>
+      </section>
+
+      <section class="setting-group">
+        <h3><svg class="icon"><use href="#i-shield"/></svg> Security</h3>
+
+        <div class="setting-row">
+          <div class="setting-text">
+            <strong>PIN lock</strong>
+            <p id="pinStatusText" class="tiny muted">Off</p>
+          </div>
+          <div class="btn-row">
+            <button id="btnPinSet" class="btn small" type="button">Set PIN</button>
+            <button id="btnPinOff" class="btn small danger hidden" type="button">Turn off</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-text">
+            <strong>Auto-lock</strong>
+            <p class="tiny muted">Lock the vault after inactivity</p>
+          </div>
+          <select id="selAutoLock" aria-label="Auto lock after" class="select">
+            <option value="1">1 minute</option>
+            <option value="5">5 minutes</option>
+            <option value="15">15 minutes</option>
+            <option value="30">30 minutes</option>
+            <option value="0">Never</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="setting-group">
+        <h3><svg class="icon"><use href="#i-download"/></svg> Backup</h3>
+        <p class="tiny muted">Save your data as JSON or PDF. Both files contain plain text — keep them somewhere safe.</p>
+        <button id="btnExport" class="btn block" type="button">
+          <svg class="icon"><use href="#i-download"/></svg> Export JSON
+        </button>
+        <button id="btnExportPdf" class="btn block" type="button">
+          <svg class="icon"><use href="#i-file"/></svg>
+          <span id="pdfBtnLabel">Export PDF</span>
+        </button>
+        <button id="btnImport" class="btn block" type="button">
+          <svg class="icon"><use href="#i-upload"/></svg> Import JSON
+        </button>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+      </section>
+
+      <section class="setting-group">
+        <h3><svg class="icon"><use href="#i-trash"/></svg> Danger zone</h3>
+        <button id="btnWipe" class="btn danger block" type="button">Delete all saved passwords</button>
+        <p class="tiny muted">This cannot be undone. Export a backup first.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PIN dialog ============ -->
+<dialog id="pinDialog" class="dialog">
+  <form id="pinForm" autocomplete="off">
+    <h2 id="pinTitle">Set PIN</h2>
+    <p id="pinHint" class="tiny muted"></p>
+
+    <div id="pinCurrentWrap" class="field hidden">
+      <span>Current PIN</span>
+      <input id="pinCurrent" type="password" autocomplete="off" placeholder="Current PIN">
+    </div>
+
+    <div id="pinNewWrap" class="field">
+      <span>New PIN</span>
+      <input id="pinNew" type="password" autocomplete="new-password" placeholder="At least 4 characters">
+    </div>
+
+    <div id="pinConfirmWrap" class="field">
+      <span>Confirm new PIN</span>
+      <input id="pinConfirm" type="password" autocomplete="new-password" placeholder="Repeat new PIN">
+    </div>
+
+    <p id="pinDialogError" class="error tiny" role="alert"></p>
+
+    <div class="dialog-actions">
+      <button id="pinCancel" class="btn" type="button">Cancel</button>
+      <button id="pinSave" class="btn primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ============ confirm dialog ============ -->
+<dialog id="confirmDialog" class="dialog">
+  <h2 id="confirmTitle">Are you sure?</h2>
+  <p id="confirmText" class="muted"></p>
+  <div class="dialog-actions">
+    <button id="confirmCancel" class="btn" type="button">Cancel</button>
+    <button id="confirmOk" class="btn danger" type="button">Confirm</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="pdf-export.js"></script>
+<script src="sidepanel.js"></script>
+</body>
+</html>

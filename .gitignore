@@ -1,0 +1,9 @@
+# Local preview / build helpers
+_preview_*.html
+_make_preview.js
+_make_icons.ps1
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store
