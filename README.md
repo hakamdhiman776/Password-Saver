@@ -77,6 +77,10 @@ The result is exactly what you want: Facebook on the left, Password Saver on the
 
 **Theme:** use the **moon / light-bulb button** in the home header to switch light ↔ dark. Choose an interface style in Settings → **Appearance**: Classic, Mono, Material 3, Liquid Glass, Gradient, Minimal, Enterprise Dashboard or Memphis. Both choices are saved.
 
+**Settings:** pick an interface style, manage the PIN and auto-lock, and export or import backups.
+
+![Settings — interface styles and security](screenshots/preview-settings.png)
+
 ---
 
 ## PIN lock (recommended)
